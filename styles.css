@@ -69,7 +69,7 @@ a:hover {
 }
 
 .seo-brand-logo {
-  height: 36px;
+  height: 52px;
   width: auto;
   display: block;
 }
@@ -98,10 +98,12 @@ a:hover {
 }
 
 .seo-quiz-title {
-  margin: 0 0 14px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: #1d2125;
 }
 
@@ -112,8 +114,19 @@ a:hover {
   gap: 24px;
 }
 
-.quiz-main {
+.quiz-main-col {
   flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 10px;
+  column-gap: 16px;
+  align-items: start;
+}
+
+.quiz-main {
+  grid-column: 1 / -1;
+  grid-row: 2;
   min-width: 0;
 }
 
@@ -312,13 +325,13 @@ a:hover {
   border-radius: 3px;
   background-color: #ffffff;
   color: #212529;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1;
   text-decoration: none;
   overflow: hidden;
   cursor: pointer;
-  padding: 4px 0 0;
+  padding: 2px 0 0;
   font-family: inherit;
 }
 
@@ -660,6 +673,10 @@ a:hover {
 
 /* Sticky Quiz Countdown Timer */
 .quiz-timer-wrapper {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  justify-self: end;
   position: sticky;
   top: 8px;
   z-index: 200;
@@ -667,7 +684,6 @@ a:hover {
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
   pointer-events: none;
 }
 

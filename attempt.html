@@ -16,17 +16,18 @@
 
   <main class="seo-page">
     <h1 class="seo-course-title" id="courseTitle">СУБД. Ч1 (ДН) Трофимович</h1>
-    <h2 class="seo-quiz-title" id="quizTitle">Зачёт</h2>
-    
-    <div class="quiz-timer-wrapper" id="quizTimerWrapper" role="timer" aria-live="off">
-      <div class="quiz-timer-box" id="quizTimerBox">
-        Оставшееся время <span id="quizTimeLeft">0:05:00</span>
-      </div>
-      <button type="button" class="quiz-timer-toggle" id="quizTimerToggle">Скрыть</button>
-    </div>
 
     <div class="quiz-layout">
-      <section class="quiz-main" id="quizMain" aria-label="Вопросы теста"></section>
+      <div class="quiz-main-col">
+        <h2 class="seo-quiz-title" id="quizTitle">Зачёт</h2>
+        <div class="quiz-timer-wrapper" id="quizTimerWrapper" role="timer" aria-live="off">
+          <div class="quiz-timer-box" id="quizTimerBox">
+            Оставшееся время <span id="quizTimeLeft">0:05:00</span>
+          </div>
+          <button type="button" class="quiz-timer-toggle" id="quizTimerToggle">Скрыть</button>
+        </div>
+        <section class="quiz-main" id="quizMain" aria-label="Вопросы теста"></section>
+      </div>
 
       <aside class="quiz-sidebar" aria-label="Навигация по тесту">
         <div class="nav-card">
