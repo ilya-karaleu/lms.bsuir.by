@@ -6,46 +6,27 @@
     return;
   }
 
-  const STORAGE_KEY = "seo_quiz_state_" + (data.cmid || "default");
   const TIME_LIMIT_SECONDS = Number(data.timeLimitSeconds) > 0 ? Number(data.timeLimitSeconds) : 300;
+
+  try {
+    localStorage.removeItem("seo_quiz_state_" + (data.cmid || "default"));
+  } catch (_err) {
+    // Ignore
+  }
 
   const defaultState = () => ({
     answers: {},
     flags: {},
     view: "attempt", // "attempt" | "summary" | "review"
-    activeQuestionId: null,
     startedAt: Date.now(),
     timerHidden: false
   });
 
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return {
-        answers: parsed.answers || {},
-        flags: parsed.flags || {},
-        view: parsed.view || "attempt",
-        activeQuestionId: parsed.activeQuestionId || null,
-        startedAt: typeof parsed.startedAt === "number" ? parsed.startedAt : Date.now(),
-        timerHidden: Boolean(parsed.timerHidden)
-      };
-    } catch (_err) {
-      return defaultState();
-    }
-  }
-
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_err) {
-      // Ignore storage quota or private-mode errors
-    }
+    // Попытка не сохраняется между перезагрузками страницы
   }
 
-  let state = loadState();
-  saveState();
+  let state = defaultState();
 
   const brandTextEl = document.getElementById("brandText");
   const courseTitleEl = document.getElementById("courseTitle");
@@ -132,12 +113,14 @@
 
   function flagSvg(flagged) {
     if (flagged) {
-      return `<svg class="flag-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M3 1.5a.5.5 0 0 1 .5.5v1h9.25a.5.5 0 0 1 .4.8L11.125 6.5l2.025 2.7a.5.5 0 0 1-.4.8H3.5v4.5a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5z"/>
+      return `<svg class="flag-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2.5 1.5v13" stroke="#d90000" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M3 2h9.5c-1.1 1.3-1.4 2.3-1.4 3.4 0 1.1.3 2.1 1.4 3.4H3V2z" fill="#d90000" stroke="#d90000" stroke-width="1.1" stroke-linejoin="round"/>
       </svg>`;
     }
-    return `<svg class="flag-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-      <path d="M3 2v12.5M3 2.5h9.5l-2 3.5 2 3.5H3"/>
+    return `<svg class="flag-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 1.5v13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M3 2.2h9.5c-1.1 1.2-1.4 2.2-1.4 3.3 0 1.1.3 2.1 1.4 3.3H3V2.2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
     </svg>`;
   }
 
@@ -154,36 +137,20 @@
       btn.dataset.qid = String(q.id);
       btn.title = `Вопрос ${idx + 1}`;
 
-      if (state.view === "review") {
-        if (answered && typeof q.correctIndex === "number") {
-          btn.classList.add(state.answers[q.id] === q.correctIndex ? "correct" : "incorrect");
-        }
-      } else if (answered) {
-        btn.classList.add("answersaved");
+      if (state.view === "review" && answered && typeof q.correctIndex === "number") {
+        btn.classList.add(state.answers[q.id] === q.correctIndex ? "correct" : "incorrect");
       }
 
       if (flagged) {
         btn.classList.add("flagged");
       }
 
-      if (state.view === "attempt" && state.activeQuestionId === q.id) {
-        btn.classList.add("active-nav");
-      }
-
-      btn.innerHTML = `
-        <span class="thispageholder">${idx + 1}</span>
-        <span class="trafficlight"></span>
-      `;
+      btn.innerHTML = `<span class="thispageholder">${idx + 1}</span>`;
 
       btn.addEventListener("click", () => {
-        state.activeQuestionId = q.id;
         if (state.view === "summary") {
           state.view = "attempt";
-          saveState();
           render();
-        } else {
-          saveState();
-          renderSidebar();
         }
         const target = document.getElementById(`question-${q.id}`);
         if (target) {
@@ -255,8 +222,6 @@
       if (isReview) {
         stateLabel = isCorrect ? "Верно" : "Неверно";
         gradeLabel = `Баллов: ${isCorrect ? "1,0" : "0,0"} из ${escapeHtml(q.grade || "1,0")}`;
-      } else if (hasAnswer) {
-        stateLabel = "Ответ сохранен";
       }
 
       const optionsHtml = q.options
@@ -314,10 +279,7 @@
         queEl.querySelectorAll(`input[name="q_${q.id}"]`).forEach((radio) => {
           radio.addEventListener("change", (e) => {
             state.answers[q.id] = Number(e.target.value);
-            state.activeQuestionId = q.id;
-            saveState();
             updateQuestionCard(queEl, q);
-            renderSidebar();
           });
         });
 
@@ -325,13 +287,10 @@
         if (clearBtn) {
           clearBtn.addEventListener("click", () => {
             delete state.answers[q.id];
-            state.activeQuestionId = q.id;
             queEl.querySelectorAll(`input[name="q_${q.id}"]`).forEach((r) => {
               r.checked = false;
             });
-            saveState();
             updateQuestionCard(queEl, q);
-            renderSidebar();
           });
         }
 
@@ -339,8 +298,6 @@
         if (flagBtn) {
           flagBtn.addEventListener("click", () => {
             state.flags[q.id] = !state.flags[q.id];
-            state.activeQuestionId = q.id;
-            saveState();
             updateQuestionCard(queEl, q);
             renderSidebar();
           });
@@ -373,11 +330,6 @@
   function updateQuestionCard(queEl, q) {
     const hasAnswer = state.answers[q.id] !== undefined && state.answers[q.id] !== null;
     const flagged = Boolean(state.flags[q.id]);
-
-    const stateEl = queEl.querySelector(".info .state");
-    if (stateEl) {
-      stateEl.textContent = hasAnswer ? "Ответ сохранен" : "Пока нет ответа";
-    }
 
     const clearBtn = queEl.querySelector(`[data-clear-qid="${q.id}"]`);
     if (clearBtn) {

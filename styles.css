@@ -100,7 +100,7 @@ a:hover {
 .seo-quiz-title {
   margin: 0 0 14px;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   color: #1d2125;
 }
@@ -118,8 +118,8 @@ a:hover {
 }
 
 .quiz-sidebar {
-  flex: 0 0 292px;
-  width: 292px;
+  flex: 0 0 336px;
+  width: 336px;
 }
 
 /* Question Card */
@@ -132,10 +132,10 @@ a:hover {
 }
 
 .que .info {
-  flex: 0 0 112px;
-  width: 112px;
-  background-color: var(--seo-info-bg);
-  border: 1px solid var(--seo-info-border);
+  flex: 0 0 108px;
+  width: 108px;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
   border-radius: 2px;
   padding: 8px 10px;
   font-size: 12px;
@@ -146,13 +146,13 @@ a:hover {
   margin: 0 0 4px;
   font-size: 14px;
   font-weight: 600;
-  color: #212529;
+  color: #1d2125;
   line-height: 1.25;
 }
 
 .que .info .no .qno {
   font-weight: 700;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .que .info .state {
@@ -180,9 +180,13 @@ a:hover {
   font-family: inherit;
   font-size: 12px;
   line-height: 1.25;
-  color: #6c757d;
+  color: #868e96;
   cursor: pointer;
   text-align: left;
+}
+
+.flag-btn .flag-icon {
+  color: #212529;
 }
 
 .flag-btn:hover {
@@ -191,6 +195,10 @@ a:hover {
 
 .flag-btn.flagged {
   color: #b02a37;
+}
+
+.flag-btn.flagged .flag-icon {
+  color: #d90000;
 }
 
 .flag-icon {
@@ -225,13 +233,14 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding-left: 14px;
 }
 
 .que .answer .r0,
 .que .answer .r1 {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 9px;
   cursor: pointer;
   margin: 0;
   padding: 2px 0;
@@ -241,7 +250,9 @@ a:hover {
 
 .que .answer input[type="radio"],
 .que .answer input[type="checkbox"] {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   cursor: pointer;
   accent-color: #0f6cbf;
@@ -249,9 +260,10 @@ a:hover {
 
 .que .clear-choice {
   margin-top: 10px;
+  margin-left: 22px;
   display: inline-block;
-  font-size: 12px;
-  color: var(--seo-link);
+  font-size: 14px;
+  color: #204d74;
   background: none;
   border: none;
   padding: 0;
@@ -271,42 +283,42 @@ a:hover {
 .nav-card {
   background-color: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.125);
-  border-radius: 3px;
+  border-radius: 4px;
   padding: 16px 16px 18px;
 }
 
 .nav-card-title {
-  margin: 0 0 12px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #212529;
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 400;
+  color: #1d2125;
 }
 
 .qn_buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .qnbutton {
   position: relative;
   display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  width: 23px;
+  align-items: flex-start;
+  justify-content: center;
+  width: 28px;
   height: 36px;
-  border: 1px solid #111111;
+  border: 1.5px solid #222222;
   border-radius: 3px;
   background-color: #ffffff;
   color: #212529;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1;
   text-decoration: none;
   overflow: hidden;
   cursor: pointer;
-  padding: 0;
+  padding: 4px 0 0;
   font-family: inherit;
 }
 
@@ -317,32 +329,16 @@ a:hover {
 
 .qnbutton .thispageholder {
   display: block;
-  width: 100%;
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 3px;
 }
 
-.qnbutton .trafficlight {
-  display: block;
-  width: 100%;
-  height: 14px;
-  background-color: #ffffff;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+.qnbutton.correct {
+  border-color: #28a745;
+  background-color: #e6f4ea;
 }
 
-.qnbutton.answersaved .trafficlight {
-  background-color: #6c757d;
-}
-
-.qnbutton.correct .trafficlight {
-  background-color: #28a745;
-}
-
-.qnbutton.incorrect .trafficlight {
-  background-color: #dc3545;
+.qnbutton.incorrect {
+  border-color: #dc3545;
+  background-color: #fceaea;
 }
 
 .qnbutton.flagged::after {
@@ -353,23 +349,19 @@ a:hover {
   width: 0;
   height: 0;
   border-style: solid;
-  border-width: 0 9px 9px 0;
-  border-color: transparent #dc3545 transparent transparent;
-}
-
-.qnbutton.active-nav {
-  outline: 2px solid #0f6cbf;
-  outline-offset: 1px;
+  border-width: 0 11px 11px 0;
+  border-color: transparent #d90000 transparent transparent;
 }
 
 .othernav {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .endtestlink {
   display: inline-block;
-  font-size: 13px;
-  color: #868e96;
+  font-size: 15px;
+  font-weight: 700;
+  color: #204d74;
   background: none;
   border: none;
   padding: 0;
@@ -378,7 +370,7 @@ a:hover {
 }
 
 .endtestlink:hover {
-  color: #212529;
+  color: #0a4e8a;
   text-decoration: underline;
 }
 

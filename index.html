@@ -33,9 +33,6 @@
         <a href="attempt.html?attempt=721379&cmid=400266" class="btn-moodle btn-moodle-secondary">
           Открыть в этой вкладке
         </a>
-        <button type="button" class="btn-moodle btn-moodle-secondary" id="resetSavedBtn" hidden>
-          Сбросить сохраненную попытку
-        </button>
       </div>
 
       <p class="popup-hint" id="popupBlockedHint" hidden>
@@ -58,31 +55,13 @@
       document.getElementById("timeLimitText").textContent = data.timeLimitText || "Ограничение по времени: 5 мин.";
       document.getElementById("gradingMethodText").textContent = data.gradingMethodText;
 
-      const storageKey = "seo_quiz_state_" + (data.cmid || "default");
       const startBtn = document.getElementById("startQuizBtn");
-      const resetBtn = document.getElementById("resetSavedBtn");
       const hintEl = document.getElementById("popupBlockedHint");
 
-      function syncSavedStatus() {
-        try {
-          const raw = localStorage.getItem(storageKey);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            const hasProgress =
-              Object.keys(parsed.answers || {}).length > 0 ||
-              Object.keys(parsed.flags || {}).length > 0 ||
-              parsed.view !== "attempt";
-            if (hasProgress) {
-              startBtn.textContent = parsed.view === "review" ? "Просмотреть попытку" : "Продолжить последнюю попытку";
-              resetBtn.hidden = false;
-              return;
-            }
-          }
-        } catch (_err) {
-          // Ignore storage error
-        }
-        startBtn.textContent = "Начать тестирование";
-        resetBtn.hidden = true;
+      try {
+        localStorage.removeItem("seo_quiz_state_" + (data.cmid || "default"));
+      } catch (_err) {
+        // Ignore
       }
 
       startBtn.addEventListener("click", function () {
@@ -111,18 +90,6 @@
           popup.focus();
         }
       });
-
-      resetBtn.addEventListener("click", function () {
-        try {
-          localStorage.removeItem(storageKey);
-        } catch (_err) {
-          // Ignore
-        }
-        syncSavedStatus();
-      });
-
-      window.addEventListener("focus", syncSavedStatus);
-      syncSavedStatus();
     })();
   </script>
 </body>
