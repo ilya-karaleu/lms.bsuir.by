@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест к модулю 8 | СЭО</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="seo-navbar">
+    <a href="index.html" class="seo-brand" title="СЭО">
+      <img src="bsuir-logo.svg" alt="БГУИР" class="seo-brand-logo">
+      <span class="seo-brand-text" id="brandText">СЭО</span>
+    </a>
+  </header>
+
+  <main class="seo-page">
+    <h1 class="seo-course-title" id="courseTitle">Базы данных. Часть 1 (каф. ИТАС) (ДН) Лаппо</h1>
+    <h2 class="seo-quiz-title" id="quizTitle">Тест к модулю 8</h2>
+
+    <div class="quiz-layout">
+      <section class="quiz-main" id="quizMain" aria-label="Вопросы теста"></section>
+
+      <aside class="quiz-sidebar" aria-label="Навигация по тесту">
+        <div class="nav-card">
+          <h3 class="nav-card-title">Навигация по тесту</h3>
+          <div class="qn_buttons" id="quizNavButtons"></div>
+          <div class="othernav">
+            <button type="button" class="endtestlink" id="finishAttemptNavBtn">Закончить попытку...</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="attempt.js"></script>
+</body>
+</html>
