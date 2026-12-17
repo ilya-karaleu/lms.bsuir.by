@@ -384,11 +384,11 @@ a:hover {
 .btn-moodle {
   display: inline-block;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.5;
-  padding: 6px 14px;
-  border-radius: 3px;
+  padding: 7px 16px;
+  border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -396,14 +396,14 @@ a:hover {
 }
 
 .btn-moodle-primary {
-  background-color: #0f6cbf;
-  border-color: #0f6cbf;
+  background-color: #324f73;
+  border-color: #324f73;
   color: #ffffff;
 }
 
 .btn-moodle-primary:hover {
-  background-color: #0c589c;
-  border-color: #0a4e8a;
+  background-color: #273f5c;
+  border-color: #273f5c;
   color: #ffffff;
   text-decoration: none;
 }
@@ -552,7 +552,7 @@ a:hover {
 
 .quiz-timer-box {
   background-color: #ffffff;
-  border: 1px solid #a94442;
+  border: 1.5px solid #dc0000;
   padding: 4px 10px;
   font-size: 15px;
   line-height: 1.4;
