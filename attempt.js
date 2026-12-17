@@ -7,12 +7,15 @@
   }
 
   const STORAGE_KEY = "seo_quiz_state_" + (data.cmid || "default");
+  const TIME_LIMIT_SECONDS = Number(data.timeLimitSeconds) > 0 ? Number(data.timeLimitSeconds) : 300;
 
   const defaultState = () => ({
     answers: {},
     flags: {},
     view: "attempt", // "attempt" | "summary" | "review"
-    activeQuestionId: null
+    activeQuestionId: null,
+    startedAt: Date.now(),
+    timerHidden: false
   });
 
   function loadState() {
@@ -24,7 +27,9 @@
         answers: parsed.answers || {},
         flags: parsed.flags || {},
         view: parsed.view || "attempt",
-        activeQuestionId: parsed.activeQuestionId || null
+        activeQuestionId: parsed.activeQuestionId || null,
+        startedAt: typeof parsed.startedAt === "number" ? parsed.startedAt : Date.now(),
+        timerHidden: Boolean(parsed.timerHidden)
       };
     } catch (_err) {
       return defaultState();
@@ -40,6 +45,7 @@
   }
 
   let state = loadState();
+  saveState();
 
   const brandTextEl = document.getElementById("brandText");
   const courseTitleEl = document.getElementById("courseTitle");
@@ -47,11 +53,73 @@
   const quizMainEl = document.getElementById("quizMain");
   const navButtonsEl = document.getElementById("quizNavButtons");
   const finishNavBtn = document.getElementById("finishAttemptNavBtn");
+  const timerWrapperEl = document.getElementById("quizTimerWrapper");
+  const timerBoxEl = document.getElementById("quizTimerBox");
+  const timeLeftEl = document.getElementById("quizTimeLeft");
+  const timerToggleEl = document.getElementById("quizTimerToggle");
 
-  document.title = `${data.quizTitle} | ${data.brandText}`;
-  brandTextEl.textContent = data.brandText;
-  courseTitleEl.textContent = data.courseTitle;
-  quizTitleEl.textContent = data.quizTitle;
+  const effectiveQuizTitle = (quizTitleEl && quizTitleEl.textContent.trim()) || data.quizTitle;
+  document.title = `${effectiveQuizTitle} | ${data.brandText}`;
+  if (brandTextEl) brandTextEl.textContent = data.brandText;
+  if (courseTitleEl && !courseTitleEl.textContent.trim()) {
+    courseTitleEl.textContent = data.courseTitle;
+  }
+  if (quizTitleEl && !quizTitleEl.textContent.trim()) {
+    quizTitleEl.textContent = data.quizTitle;
+  }
+
+  function formatDuration(totalSeconds) {
+    const clamped = Math.max(0, Math.floor(totalSeconds));
+    const hours = Math.floor(clamped / 3600);
+    const minutes = Math.floor((clamped % 3600) / 60);
+    const seconds = clamped % 60;
+    const mm = String(minutes).padStart(2, "0");
+    const ss = String(seconds).padStart(2, "0");
+    return `${hours}:${mm}:${ss}`;
+  }
+
+  function getRemainingSeconds() {
+    const elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
+    return Math.max(0, TIME_LIMIT_SECONDS - elapsed);
+  }
+
+  function syncTimerUi() {
+    if (!timerWrapperEl || !timerBoxEl || !timeLeftEl || !timerToggleEl) return;
+
+    if (state.view === "review") {
+      timerWrapperEl.hidden = true;
+      return;
+    }
+
+    timerWrapperEl.hidden = false;
+    timerBoxEl.hidden = state.timerHidden;
+    timerToggleEl.textContent = state.timerHidden ? "Показать" : "Скрыть";
+
+    const remaining = getRemainingSeconds();
+    timeLeftEl.textContent = formatDuration(remaining);
+    timerBoxEl.classList.toggle("timer-warning", remaining <= 60);
+
+    if (remaining <= 0) {
+      state.view = "review";
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  if (timerToggleEl) {
+    timerToggleEl.addEventListener("click", () => {
+      state.timerHidden = !state.timerHidden;
+      saveState();
+      syncTimerUi();
+    });
+  }
+
+  setInterval(() => {
+    if (state.view !== "review") {
+      syncTimerUi();
+    }
+  }, 500);
 
   function escapeHtml(str) {
     return String(str)
@@ -397,6 +465,7 @@
   }
 
   function render() {
+    syncTimerUi();
     renderSidebar();
     if (state.view === "summary") {
       renderSummary();

@@ -536,6 +536,62 @@ a:hover {
   color: var(--seo-muted);
 }
 
+/* Sticky Quiz Countdown Timer */
+.quiz-timer-wrapper {
+  position: sticky;
+  top: 8px;
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  pointer-events: none;
+}
+
+.quiz-timer-wrapper[hidden] {
+  display: none;
+}
+
+.quiz-timer-box,
+.quiz-timer-toggle {
+  pointer-events: auto;
+}
+
+.quiz-timer-box {
+  background-color: #ffffff;
+  border: 1px solid #a94442;
+  padding: 4px 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #1d2125;
+  white-space: nowrap;
+}
+
+.quiz-timer-box.timer-warning {
+  background-color: #fff5f5;
+}
+
+.quiz-timer-box[hidden] {
+  display: none;
+}
+
+.quiz-timer-toggle {
+  background-color: #dee2e6;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #212529;
+  cursor: pointer;
+}
+
+.quiz-timer-toggle:hover {
+  background-color: #ced4da;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .quiz-layout {

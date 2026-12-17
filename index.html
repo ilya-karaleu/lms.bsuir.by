@@ -21,6 +21,7 @@
 
       <div class="quizinfo">
         <p id="maxAttemptsText">Попыток разрешено: 1</p>
+        <p id="timeLimitText">Ограничение по времени: 5 мин.</p>
         <p id="gradingMethodText">Метод оценивания: Высшая оценка</p>
         <p>Режим окна: тест открывается в отдельном всплывающем окне без панели вкладок (Moodle Popup / Безопасный режим).</p>
       </div>
@@ -54,6 +55,7 @@
       document.getElementById("courseTitle").textContent = data.courseTitle;
       document.getElementById("quizTitle").textContent = data.quizTitle;
       document.getElementById("maxAttemptsText").textContent = data.maxAttemptsText;
+      document.getElementById("timeLimitText").textContent = data.timeLimitText || "Ограничение по времени: 5 мин.";
       document.getElementById("gradingMethodText").textContent = data.gradingMethodText;
 
       const storageKey = "seo_quiz_state_" + (data.cmid || "default");

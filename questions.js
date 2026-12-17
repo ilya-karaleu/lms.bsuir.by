@@ -8,6 +8,8 @@ window.QUIZ_DATA = {
   attemptId: "721379",
   cmid: "400266",
   maxAttemptsText: "Попыток разрешено: 1",
+  timeLimitText: "Ограничение по времени: 5 мин.",
+  timeLimitSeconds: 300,
   gradingMethodText: "Метод оценивания: Высшая оценка",
   questions: [
     {
