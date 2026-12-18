@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Зачёт | СЭО</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="seo-navbar">
@@ -68,6 +68,11 @@
               <span class="seo-switch-slider"></span>
             </span>
           </label>
+          <div class="seo-dropdown-divider"></div>
+          <label class="seo-dropdown-label" for="timerMinutesInput">Время таймера (мин)</label>
+          <div class="seo-dropdown-row">
+            <input type="number" id="timerMinutesInput" class="seo-dropdown-input" min="1" max="180" step="1" value="5">
+          </div>
         </form>
       </div>
     </div>
@@ -216,11 +221,29 @@
 
       const STORAGE_KEY = "seo_user_initials";
       const ONE_Q_KEY = "seo_one_question_mode";
+      const TIMER_MIN_KEY = "seo_timer_minutes";
       const avatarBtn = document.getElementById("userAvatarBtn");
       const avatarText = document.getElementById("userAvatarText");
       const dropdown = document.getElementById("userAvatarDropdown");
       const input = document.getElementById("userInitialsInput");
       const oneQuestionToggle = document.getElementById("oneQuestionToggle");
+      const timerMinutesInput = document.getElementById("timerMinutesInput");
+      const timeLimitTextEl = document.getElementById("timeLimitText");
+
+      function applyTimerMinutes(mins, persist) {
+        const parsed = Math.max(1, Math.min(180, Math.round(Number(mins) || 5)));
+        timerMinutesInput.value = String(parsed);
+        if (timeLimitTextEl) {
+          timeLimitTextEl.textContent = `Ограничение по времени: ${parsed} мин.`;
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(TIMER_MIN_KEY, String(parsed));
+          } catch (_err) {
+            // Ignore
+          }
+        }
+      }
 
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -229,9 +252,17 @@
           input.value = saved.trim();
         }
         oneQuestionToggle.checked = localStorage.getItem(ONE_Q_KEY) === "1";
+        const savedTimer = localStorage.getItem(TIMER_MIN_KEY);
+        if (savedTimer && Number(savedTimer) >= 1) {
+          applyTimerMinutes(savedTimer, false);
+        }
       } catch (_err) {
         // Ignore
       }
+
+      timerMinutesInput.addEventListener("change", function () {
+        applyTimerMinutes(timerMinutesInput.value, true);
+      });
 
       oneQuestionToggle.addEventListener("change", function () {
         try {
@@ -271,6 +302,7 @@
         } catch (_err) {
           // Ignore
         }
+        applyTimerMinutes(timerMinutesInput.value, true);
         closeDropdown();
       });
 

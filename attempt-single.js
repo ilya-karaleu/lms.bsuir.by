@@ -6,7 +6,15 @@
     return;
   }
 
-  const TIME_LIMIT_SECONDS = Number(data.timeLimitSeconds) > 0 ? Number(data.timeLimitSeconds) : 300;
+  let TIME_LIMIT_SECONDS = Number(data.timeLimitSeconds) > 0 ? Number(data.timeLimitSeconds) : 300;
+  try {
+    const savedMins = Number(localStorage.getItem("seo_timer_minutes"));
+    if (Number.isFinite(savedMins) && savedMins >= 1) {
+      TIME_LIMIT_SECONDS = Math.round(savedMins * 60);
+    }
+  } catch (_err) {
+    // Ignore
+  }
 
   try {
     localStorage.removeItem("seo_quiz_state_" + (data.cmid || "default"));
