@@ -199,7 +199,12 @@
 
         const attemptId = (data && data.attemptId) || "721379";
         const cmid = (data && data.cmid) || "400266";
-        const attemptUrl = `attempt.html?attempt=${encodeURIComponent(attemptId)}&cmid=${encodeURIComponent(cmid)}`;
+        const targetPage = oneQuestionToggle.checked ? "attempt-single.html" : "attempt.html";
+        const attemptUrl = `${targetPage}?attempt=${encodeURIComponent(attemptId)}&cmid=${encodeURIComponent(cmid)}`;
+        const fallbackLink = hintEl.querySelector("a");
+        if (fallbackLink) {
+          fallbackLink.href = attemptUrl;
+        }
         const popup = window.open(attemptUrl, "seo_quiz_popup", features);
         if (!popup || popup.closed || typeof popup.closed === "undefined") {
           hintEl.hidden = false;

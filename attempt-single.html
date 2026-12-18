@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест к модулю 8 | СЭО</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="seo-navbar">
+    <a href="index.html" class="seo-brand" title="СЭО">
+      <img src="image.png" alt="БГУИР" class="seo-brand-logo">
+      <span class="seo-brand-text" id="brandText">СЭО</span>
+    </a>
+  </header>
+
+  <main class="seo-page">
+    <h1 class="seo-course-title" id="courseTitle">СУБД. Ч1 (ДН) Трофимович</h1>
+
+    <div class="quiz-layout">
+      <div class="quiz-main-col">
+        <h2 class="seo-quiz-title" id="quizTitle">Зачёт</h2>
+        <div class="quiz-timer-wrapper" id="quizTimerWrapper" role="timer" aria-live="off">
+          <div class="quiz-timer-box" id="quizTimerBox">
+            Оставшееся время <span id="quizTimeLeft">0:05:00</span>
+          </div>
+          <button type="button" class="quiz-timer-toggle" id="quizTimerToggle">Скрыть</button>
+        </div>
+        <section class="quiz-main" id="quizMain" aria-label="Вопросы теста"></section>
+      </div>
+
+      <aside class="quiz-sidebar" aria-label="Навигация по тесту">
+        <div class="nav-card">
+          <h3 class="nav-card-title">Навигация по тесту</h3>
+          <div class="qn_buttons" id="quizNavButtons"></div>
+          <div class="othernav">
+            <button type="button" class="endtestlink" id="finishAttemptNavBtn">Закончить попытку...</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="attempt-single.js"></script>
+</body>
+</html>
