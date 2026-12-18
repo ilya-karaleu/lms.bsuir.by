@@ -6,14 +6,6 @@
     return;
   }
 
-  try {
-    if (localStorage.getItem("seo_one_question_mode") === "1") {
-      data.questions = data.questions.slice(0, 1);
-    }
-  } catch (_err) {
-    // Ignore
-  }
-
   const TIME_LIMIT_SECONDS = Number(data.timeLimitSeconds) > 0 ? Number(data.timeLimitSeconds) : 300;
 
   try {

@@ -344,6 +344,10 @@ a:hover {
   display: block;
 }
 
+.single-page-quiz .qnbutton.answered {
+  background-color: #dee2e6;
+}
+
 .qnbutton.correct {
   border-color: #28a745;
   background-color: #e6f4ea;

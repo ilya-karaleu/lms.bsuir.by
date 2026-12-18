@@ -144,6 +144,8 @@
 
       if (state.view === "review" && answered && typeof q.correctIndex === "number") {
         btn.classList.add(state.answers[q.id] === q.correctIndex ? "correct" : "incorrect");
+      } else if (answered) {
+        btn.classList.add("answered");
       }
 
       if (flagged) {
@@ -255,6 +257,7 @@
         radio.addEventListener("change", (e) => {
           state.answers[q.id] = Number(e.target.value);
           updateQuestionCard(queEl, q);
+          renderSidebar();
         });
       });
 
@@ -266,6 +269,7 @@
             r.checked = false;
           });
           updateQuestionCard(queEl, q);
+          renderSidebar();
         });
       }
 
